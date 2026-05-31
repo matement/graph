@@ -62,3 +62,29 @@ void Graph::drawGraph(){
         for(Vertex *v : this->vertices)
         cout<<"Vertex: " << v->value << endl;;
 }
+
+void GraphUtils::DFS(Graph *G, Vertex *v) {
+        // 1. Mark as currently visiting (in the recursion stack)
+        v->setState(gray); 
+        cout << "Visiting vertex: " << v->value << "\n";   
+        // 2. Iterate ONLY over the direct connections
+        for (Vertex *w : v->getNeighbours()) { 
+                // Unvisited node -> Discover it!
+                if (w->getState() == white) {
+                // (If you need to color the Edge object, handle that here)
+                
+                DFS(G, w); 
+                }
+                // Node is currently in our recursion stack -> Cycle / Back Edge!
+                else if (w->getState() == gray) {
+                // (If you need to color the Edge object, handle that here)
+                }
+        }
+
+        // 3. We are completely done with this node and its branches
+        v->setState(black); 
+}
+
+void GraphUtils::BFS(Graph *G, Vertex *v){
+
+}

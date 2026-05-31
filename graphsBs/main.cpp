@@ -47,5 +47,6 @@ int main(){
         for(Edge *e : G->edges){
                 e->print_edges();
         }
-        
+        cout<<"\n\n\n";
+        GraphUtils::DFS(G, G->vertices[0]);
 }
