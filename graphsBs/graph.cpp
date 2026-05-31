@@ -39,6 +39,7 @@ Edge::Edge(Vertex *v, Vertex *u, int distance){
         this->distance = distance;
 }
 
+
 void Edge::print_edges(){
         cout << "Edge from vertex: " << v->value << "\tto vertex: " << u->value << "with distance : " << distance << endl;
 }
